@@ -75,7 +75,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <style>
 .case{border-top:1px solid var(--ink);padding-top:28px;margin-top:clamp(48px,7vw,96px)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px);margin-bottom:32px}
-.top>div{display:grid;gap:16px;align-content:start}.top dl{margin:0;display:grid;gap:16px}dt{font-weight:600}dd{margin:2px 0 0;color:var(--mut);max-width:66ch}
+.top>div{display:grid;gap:16px;align-content:start}.top dl{margin:0;display:grid;gap:16px;align-content:start}dt{font-weight:600}dd{margin:2px 0 0;color:var(--mut);max-width:66ch}
 .stack{color:var(--mut);font-size:15px}
 .demo{background:var(--card);border:1px solid var(--ink);border-radius:8px;overflow:hidden}
 .demo>header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid var(--line)}
@@ -150,6 +150,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 .ez button{border-color:#b9d3e6;background:#cfe5f3;color:var(--nv);border-radius:8px;font-weight:500}.ez>header button{background:transparent;color:#fff;border-color:#7f9cbd}.ez>header button[aria-pressed=true]{background:#fff;color:var(--nv)}
 .ez .b{background:var(--sky)}.ez .pn{background:#fff;border-radius:12px;padding:clamp(14px,2vw,22px);display:grid;gap:14px}
 .ez .k div{background:#fff;border-radius:12px;padding:14px 16px;color:#40566f}.ez .k b{color:#0c2340}
+.vd{display:grid;gap:10px;justify-items:start;margin-top:8px}.vd video{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--ink);background:#0b2f5f}.vd a{font-weight:500;padding:6px 0}
 .its{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:10px 0 22px}.its>div{background:#fff;border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
 .ez .ok[aria-pressed=true]{background:#17692f;border-color:#17692f;color:#fff}.ez .bad[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
 .ez .up{display:flex;justify-content:center;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:#cfe5f3;color:var(--nv);font-size:16px;font-weight:500;cursor:pointer}.up:focus-within{outline:3px solid var(--nv)}.up input{position:absolute;opacity:0;width:1px;height:1px}
@@ -160,7 +161,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 .ez .note{background:#fff;border-color:#b9d3e6}
 </style>
 <article class="case" id="checkup">
-<div class="top"><div><h2>Easy Checklist</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">PostgreSQL, Supabase, React, TypeScript, Google Drive</p><p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7521660032619507712/" style="font-weight:500">Ver o vídeo do sistema real no LinkedIn</a></p></div>
+<div class="top"><div><h2>Easy Checklist</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">PostgreSQL, Supabase, React, TypeScript, Google Drive</p><div class="vd"><h3>Ver vídeo real</h3><video controls playsinline muted preload="none" poster="easy-checklist.jpg" width="1920" height="1080" aria-label="Vídeo de 34 segundos com as telas do Easy Checklist"><source src="easy-checklist.mp4" type="video/mp4"></video><a href="https://www.linkedin.com/feed/update/urn:li:activity:7521660032619507712/">Abrir no LinkedIn</a></div></div>
 <dl><div><dt>O problema</dt><dd>As verificações eram manuais e os registros ficavam dispersos, sem um padrão que mostrasse falhas antes da viagem.</dd></div>
 <div><dt>O que eu fiz</dt><dd>Estruturei empresas, usuários, veículos, vistorias e sinistros em PostgreSQL, com acesso por perfil e por empresa. Os checklists são personalizáveis e exigem foto conforme o item. As fotos vão para o Google Drive.</dd></div>
 <div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">A equipe passou a acompanhar a frota em um só painel</strong>, com cobertura de vistorias, conformidade, avarias, alertas de vencimento de documentos e relatórios em Excel e PDF.</dd></div></dl></div>
