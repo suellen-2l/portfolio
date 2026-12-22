@@ -66,7 +66,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <article aria-label="4 de 4"><div class="big">1 registro</div>
 <p><strong>para cada vistoria da frota, do motorista ao gestor</strong>, no lugar de verificações manuais dispersas.</p>
 <div class="pic"><div class="flow" role="img" aria-label="O motorista faz o checklist, anexa a foto da avaria e o gestor acompanha a pendência"><div><b>Motorista faz o checklist</b></div><span>↓</span><div><b>Foto registra a avaria</b></div><span>↓</span><div><b class="k1">Gestor acompanha a pendência</b></div></div></div>
-<p class="cap">Plataforma web para celular e computador, criada do zero.</p><a href="#checkup">Ver o check-up de frotas</a></article>
+<p class="cap">Plataforma web para celular e computador, criada do zero.</p><a href="#checkup">Ver o Easy Checklist</a></article>
 </div>
 <div class="ctl"><button id="cp" aria-label="Destaque anterior">←</button><button id="cn" aria-label="Próximo destaque">→</button><button id="cs">Pausar</button><span id="ci">1 de 4</span></div>
 </section>
@@ -146,22 +146,27 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 </article>
 
 <style>
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.det{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:end;background:#faf1ef;padding:14px;border-radius:6px}
-.demo input:not([type=range]):not([type=file]){font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--ink);border-radius:4px;padding:0 12px;background:#fff;color:var(--ink)}
-.bad[aria-pressed=true]{background:var(--red);border-color:var(--red)}.up{display:inline-flex!important;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)!important;font-size:16px!important;cursor:pointer}.up:focus-within{outline:3px solid var(--green)}.up input{position:absolute;opacity:0;width:1px;height:1px}
-.go{background:var(--ink);color:#fff;font-weight:500;padding:0 22px}.st{font-weight:600}.st.r{color:var(--red)}.st.g{color:var(--green)}.st.y{color:#7a5200}
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grp{font-weight:600;margin:22px 0 2px}.vis{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:12px}.vis>div:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center}.vis img{width:96px;height:72px;object-fit:cover;border-radius:4px}
-@media(max-width:760px){.f3,.det{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr)}.vis>div:first-child{grid-template-columns:minmax(0,1fr) auto}.vis button{grid-column:1/-1}}
+.ez{--nv:#0b2f5f;--sky:#e1f4fd;border-color:var(--nv);color:#0c2340}.ez>header{background:var(--nv);color:#fff;border:0}
+.ez button{border-color:#b9d3e6;background:#cfe5f3;color:var(--nv);border-radius:8px;font-weight:500}.ez>header button{background:transparent;color:#fff;border-color:#7f9cbd}.ez>header button[aria-pressed=true]{background:#fff;color:var(--nv)}
+.ez .b{background:var(--sky)}.ez .pn{background:#fff;border-radius:12px;padding:clamp(14px,2vw,22px);display:grid;gap:14px}
+.ez .k div{background:#fff;border-radius:12px;padding:14px 16px;color:#40566f}.ez .k b{color:#0c2340}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:10px 0 22px}.its>div{background:#fff;border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.ez .ok[aria-pressed=true]{background:#17692f;border-color:#17692f;color:#fff}.ez .bad[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+.ez .up{display:flex;justify-content:center;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:#cfe5f3;color:var(--nv);font-size:16px;font-weight:500;cursor:pointer}.up:focus-within{outline:3px solid var(--nv)}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.ez input:not([type=file]),.ez select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid #9dbdd4;border-radius:8px;padding:0 12px;background:#fff;color:#0c2340}
+.ez label{color:#40566f}.ez .go{background:var(--nv);border-color:var(--nv);color:#fff;padding:0 22px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:500;white-space:nowrap}.tag.g{background:#d9f3df;color:#125427}.tag.r{background:#fbdcd9;color:#8c1d17}
+.av{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}.av>div{background:var(--sky);border-radius:12px;padding:14px 16px;display:grid;gap:6px;justify-items:start}.ez img{width:72px;height:54px;object-fit:cover;border-radius:6px;display:block}
+.ez .note{background:#fff;border-color:#b9d3e6}
 </style>
 <article class="case" id="checkup">
-<div class="top"><div><h2>Check-up de frotas</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">React, TypeScript, Supabase, PostgreSQL</p></div>
+<div class="top"><div><h2>Easy Checklist</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">PostgreSQL, Supabase, React, TypeScript, Google Drive</p><p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7521660032619507712/" style="font-weight:500">Ver o vídeo do sistema real no LinkedIn</a></p></div>
 <dl><div><dt>O problema</dt><dd>As verificações eram manuais e os registros ficavam dispersos, sem um padrão que mostrasse falhas antes da viagem.</dd></div>
-<div><dt>O que eu fiz</dt><dd>Modelei o banco e desenvolvi a aplicação para celular e computador, com acesso por perfil, checklists dinâmicos e fotos como evidência.</dd></div>
-<div><dt>O que mudou</dt><dd>Vistorias, pendências e ocorrências ficaram em um só lugar, com um caminho próprio para o motorista e outro para o gestor.</dd></div></dl></div>
-<div class="demo"><header><h3>Check-up da frota</h3><div class="seg" role="group" aria-label="Perfil"><button id="pm">Motorista</button><button id="pg">Gestor</button></div></header>
+<div><dt>O que eu fiz</dt><dd>Estruturei empresas, usuários, veículos, vistorias e sinistros em PostgreSQL, com acesso por perfil e por empresa. Os checklists são personalizáveis e exigem foto conforme o item. As fotos vão para o Google Drive.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">A equipe passou a acompanhar a frota em um só painel</strong>, com cobertura de vistorias, conformidade, avarias, alertas de vencimento de documentos e relatórios em Excel e PDF.</dd></div></dl></div>
+<div class="demo ez"><header><h3>Easy Checklist</h3><div class="seg" role="group" aria-label="Perfil de acesso"><button id="pm">Operacional</button><button id="pg">Gerencial</button></div></header>
 <div class="b" id="chk"></div>
-<p class="note">Demonstração com pessoas, veículos e regras fictícios. A foto que você escolher fica só no seu navegador. Envie uma vistoria e veja a chegada na visão do gestor.</p></div>
+<p class="note">Versão reduzida, refeita a partir das telas do sistema, com dados fictícios. A foto que você escolher fica só no seu navegador. Salve uma vistoria e veja o painel mudar.</p></div>
 </article>
 </div></section>
 
@@ -198,7 +203,7 @@ const $=i=>document.getElementById(i),nf=(n,d=0)=>n.toLocaleString('pt-BR',{mini
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=(a,w)=>{let r=rnd()*w.reduce((x,y)=>x+y);return a[w.findIndex(x=>(r-=x)<0)]};
 $('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<67?'on':''}"></i>`).join('');
-const S={aba:0,mes:'',un:'',fro:'',met:0,dias:3,reg:'',loj:'',role:'m',c:{},sent:[],fix:{}};
+const S={aba:0,mes:'',un:'',fro:'',met:0,dias:3,reg:'',loj:'',role:'g',det:'',c:{},sent:[]};
 const kpi=a=>`<div class="k">${a.map(([v,n])=>`<div><b>${v}</b>${n}</div>`).join('')}</div>`;
 const bar=(n,v,mx,t,mk)=>`<div class="row" title="${n}: ${t}"><span>${n}</span><div class="tr"><i style="width:${v/mx*100}%"></i>${mk?`<u style="left:${mk/mx*100}%"></u>`:''}</div><span>${t}</span></div>`;
 
@@ -274,47 +279,52 @@ function people(){
 }
 for(const i of['reg','loj'])$(i).onchange=e=>{S[i]=e.target.value;people()};
 
-/* Check-up: item crítico com avaria bloqueia o veículo */
-const VE=[['DEM-5E06','VUC',48210],['DEM-1A02','Fiorino',91375],['DEM-3C04','3/4',126840]];
-const G=[['Iluminação',['Faróis','Setas e luz de freio']],['Rodagem',['Pneus','Estepe, macaco e chave']],['Mecânica',['Freios','Nível do óleo','Nível da água']],['Cabine e segurança',['Retrovisores','Limpador de para-brisa','Cinto de segurança','Extintor']],['Baú',['Portas e travas','Limpeza interna']]],CR=['Faróis','Setas e luz de freio','Pneus','Freios','Cinto de segurança'];
-const I=G.flatMap(g=>g[1]),PH={};
-const BASE=[{id:'h1',p:'DEM-1A02',v:'Fiorino',mo:'Motorista 2',km:91375,d:'Hoje, 5h42',b:[]},{id:'h2',p:'DEM-3C04',v:'3/4',mo:'Motorista 3',km:126840,d:'Hoje, 5h20',b:[{n:'Limpador de para-brisa',o:'Palheta do lado direito não encosta no vidro.',f:0}]}];
-const novo=()=>({v:0,km:'',a:{},o:{},f:{}});
-const falta=()=>{const c=S.c,k=+String(c.km).replace(/\D/g,''),l=I.filter((_,i)=>!c.a[i]).length,b=I.map((_,i)=>i).filter(i=>c.a[i]==='x');
- if(!k)return'Informe a quilometragem.';if(k<VE[c.v][2])return`A quilometragem não pode ser menor que a última, ${nf(VE[c.v][2])} km.`;
- if(l)return l===1?'Falta 1 item.':`Faltam ${l} itens.`;if(b.some(i=>!(c.o[i]||'').trim()))return'Descreva cada avaria.';if(b.some(i=>!c.f[i]))return'Anexe a foto de cada avaria.';return''};
-const msg=e=>{const m=$('msg');if(m){m.textContent=falta()||'Tudo pronto para enviar.';m.style.color=e?'var(--red)':''}};
+/* Easy Checklist: uma vistoria por linha; o painel usa a mais recente de cada veículo */
+const VE=[['DEM-5E06','VUC'],['DEM-7G08','3/4'],['DEM-9I10','Fiorino'],['DEM-1A02','Fiorino'],['DEM-3C04','3/4'],['DEM-2B03','HR'],['DEM-4D05','VUC'],['DEM-6F07','3/4']];
+const G=[['Dianteira',['Farol','Lanterna','Limpador','Para-brisa','Retrovisor','Seta']],['Traseira',['Lanterna traseira','Luz de freio','Luz de ré','Para-choque']],['Rodagem',['Pneus','Estepe']]],I=G.flatMap(g=>g[1]),GI=G.flatMap(g=>g[1].map(()=>g[0])),PH={};
+const BASE=[['DEM-3C04','Hoje, 5h20',[[2,'Palheta do lado direito não encosta no vidro.']]],['DEM-1A02','Hoje, 5h42',[]],['DEM-2B03','Ontem, 5h31',[]],['DEM-4D05','Ontem, 5h15',[[7,'']]],['DEM-6F07','Ontem, 4h58',[]]].map(([p,d,b],i)=>({id:'h'+i,p,d,mo:'Motorista '+(i+2),b:b.map(([i,o])=>({i,o}))}));
+const novo=()=>({z:2,v:0,a:{},o:{},f:{}}),tipo=p=>VE.find(v=>v[0]===p)[1],tag=x=>x.b.length?'<span class="tag r">Com avaria</span>':'<span class="tag g">Tudo OK</span>';
+const falta=()=>{const c=S.c,l=I.filter((_,i)=>!c.a[i]).length,f=I.filter((_,i)=>c.a[i]==='x'&&!c.f[i]).length;return l?(l===1?'Falta responder 1 item.':`Falta responder ${l} itens.`):f?(f===1?'Falta 1 foto de avaria.':`Faltam ${f} fotos de avaria.`):''};
+const msg=e=>{const m=$('msg');if(m){m.textContent=falta()||'Tudo pronto para salvar.';m.style.color=e?'#8c1d17':''}};
 function check(){
- $('pm').setAttribute('aria-pressed',S.role==='m');$('pg').setAttribute('aria-pressed',S.role==='g');const c=S.c;let i=-1;
+ $('pm').setAttribute('aria-pressed',S.role==='m');$('pg').setAttribute('aria-pressed',S.role==='g');const c=S.c,T=[...S.sent,...BASE];let i=-1;
  if(S.role==='m'){
-  $('chk').innerHTML=`<div class="f3"><label>Veículo<select id="cv">${VE.map((v,j)=>`<option value="${j}" ${j===+c.v?'selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select></label><label>Quilometragem atual<input id="ckm" inputmode="numeric" value="${esc(c.km)}" placeholder="Última: ${nf(VE[c.v][2])}"></label><label>Motorista<input id="cmo" value="Motorista 1" readonly></label></div>
-  <div>${G.map(([g,l])=>`<p class="grp">${g}</p>`+l.map(n=>{i++;const x=c.a[i]==='x';return`<div class="it"><span>${n}${CR.includes(n)?' <small style="color:var(--mut)">item crítico</small>':''}</span><span class="seg"><button id="o${i}" data-a="${i}" data-v="ok" aria-label="${n}: tudo certo" aria-pressed="${c.a[i]==='ok'}">Tudo certo</button><button id="x${i}" class="bad" data-a="${i}" data-v="x" aria-label="${n}: avaria" aria-pressed="${x}">Avaria</button></span>${x?`<div class="det">${PH[i]?`<img src="${PH[i]}" alt="Foto da avaria" style="width:64px;height:48px;object-fit:cover;border-radius:4px">`:'<span></span>'}<label>O que você viu?<input id="ob${i}" data-o="${i}" maxlength="140" value="${esc(c.o[i]||'')}"></label><span class="seg"><label class="up">${c.f[i]?'Trocar foto':'Escolher foto'}<input type="file" id="ft${i}" accept="image/*" data-f="${i}"></label>${c.f[i]?'<span style="align-self:center">Foto anexada</span>':`<button id="fe${i}" data-e="${i}">Usar foto de exemplo</button>`}</span></div>`:''}</div>`}).join('')).join('')}</div>
-  <div class="seg" style="align-items:center;gap:14px"><button class="go" id="send">Enviar vistoria</button><button id="all">Marcar o restante como tudo certo</button><span id="msg" role="status"></span></div>`;msg();
- }else{
-  const A=[...S.sent,...BASE],st=x=>{const r=x.b.filter(b=>!S.fix[x.id+b.n]);return!r.length?['g','Liberado']:r.some(b=>CR.includes(b.n))?['r','Bloqueado']:['y','Com pendência']},n=k=>A.filter(x=>st(x)[0]===k).length;
-  $('chk').innerHTML=kpi([[A.length,'Vistorias hoje'],[n('g'),'Liberados'],[n('y'),'Com pendência'],[n('r'),'Bloqueados']])+`<div>${A.map(x=>{const s=st(x);return`<div class="vis"><div><span><b>${x.p}</b>, ${x.v}<br><small>${x.mo}, ${nf(x.km)} km</small></span><small>${x.d}</small><span class="st ${s[0]}">${s[1]}</span></div>${x.b.map(b=>`<div class="det" style="grid-column:auto">${b.u?`<img src="${b.u}" alt="Foto enviada">`:'<span></span>'}<span><b>${b.n}</b><br>${esc(b.o)}</span>${S.fix[x.id+b.n]?'<span class="st g">Resolvido</span>':`<button data-r="${esc(x.id+b.n)}">Marcar como resolvido</button>`}</div>`).join('')}</div>`}).join('')}</div>`;
+  $('chk').innerHTML=`<div class="pn"><h3>Realizar nova vistoria</h3><label>Veículo<select id="cv">${VE.map((v,j)=>`<option value="${j}" ${j===+c.v?'selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select></label></div>
+  <div>${G.map(([g,l])=>`<h3>${g}</h3><div class="its">`+l.map(n=>{i++;const x=c.a[i]==='x';return`<div><b>${n}</b><span class="seg"><button id="o${i}" class="ok" data-a="${i}" data-v="ok" aria-label="${n}: tudo OK" aria-pressed="${c.a[i]==='ok'}">Tudo OK</button><button id="x${i}" class="bad" data-a="${i}" data-v="x" aria-label="${n}: possui avaria" aria-pressed="${x}">Possui avaria</button></span>${x?`<b style="font-size:15px">Foto obrigatória da avaria</b>${PH[i]?`<img src="${PH[i]}" alt="Foto da avaria">`:''}<label class="up">${c.f[i]?'Trocar foto':'Escolher foto'}<input type="file" id="ft${i}" accept="image/*" data-f="${i}"></label>${c.f[i]?'<span style="font-size:15px">1 foto anexada</span>':`<button id="fe${i}" data-e="${i}">Usar foto de exemplo</button>`}<label>Observação (opcional)<input id="ob${i}" data-o="${i}" maxlength="140" value="${esc(c.o[i]||'')}"></label>`:''}</div>`}).join('')+'</div>').join('')}</div>
+  <div class="seg" style="align-items:center;gap:12px"><button class="go" id="send">Salvar vistoria</button><button id="all">Marcar o restante como Tudo OK</button><span id="msg" role="status"></span></div>`;msg();return;
  }
+ const D=T.find(x=>x.id===S.det);
+ if(D){
+  $('chk').innerHTML=`<div class="seg" style="align-items:center;gap:14px"><button id="back">Voltar ao painel</button><h3>Detalhes da vistoria</h3></div>`+kpi([[D.p,tipo(D.p)],[D.d.split(', ')[1],D.d.split(', ')[0]],[D.b.length?'Com avaria':'Tudo OK','Resultado'],[D.mo.replace('Motorista ','Nº '),'Motorista']])+
+  `<div class="pn"><h3>Respostas do checklist</h3><table><thead><tr><th>Grupo</th><th>Item</th><th>Resposta</th></tr></thead><tbody>${I.map((n,i)=>{const b=D.b.find(x=>x.i===i);return`<tr><td>${GI[i]}</td><td>${n}${b&&b.o?`<br><small>${esc(b.o)}</small>`:''}${b&&b.u?`<img src="${b.u}" alt="Foto enviada" style="margin-top:6px">`:''}</td><td><span class="tag ${b?'r':'g'}">${b?'Avaria':'Tudo OK'}</span></td></tr>`}).join('')}</tbody></table></div>`;return;
+ }
+ const U=VE.map(v=>T.find(x=>x.p===v[0])).filter(Boolean),A=T.filter(x=>x.b.length&&U.includes(x));
+ $('chk').innerHTML=`<h3>Visão geral da frota ativa</h3>`+kpi([[VE.length,'Frota ativa'],[pc(U.length/VE.length*100),'Cobertura de vistorias'],[VE.length-U.length,'Sem vistoria'],[pc((U.length-A.length)/U.length*100),'Taxa de conformidade']])+
+ `<div class="pn"><h3>Veículos com avaria</h3><div class="av">${A.map(x=>`<div><b>${x.p}</b><span style="font-size:15px">${tipo(x.p)}, último check-up: ${x.d.toLowerCase()}</span>${tag(x)}<button data-d="${x.id}" aria-label="Ver relatório de ${x.p}">Ver relatório</button></div>`).join('')}</div></div>
+ <div class="pn"><h3>Últimas vistorias</h3><table><thead><tr><th>Veículo</th><th>Data</th><th>Resultado</th></tr></thead><tbody>${T.map(x=>`<tr><td>${x.p}</td><td>${x.d}</td><td>${tag(x)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-$('pm').onclick=()=>{S.role='m';check()};$('pg').onclick=()=>{S.role='g';check()};
-$('chk').oninput=e=>{const t=e.target;if(t.id==='ckm')S.c.km=t.value;else if(t.dataset.o)S.c.o[t.dataset.o]=t.value;else return;msg()};
-$('chk').onchange=e=>{const t=e.target,f=t.files?.[0];if(t.id==='cv'){S.c.v=+t.value;check();$('cv').focus()}else if(f&&f.type.startsWith('image/')){PH[t.dataset.f]=URL.createObjectURL(f);S.c.f[t.dataset.f]=1;check()}};
+const topo=()=>$('checkup').querySelector('.demo').scrollIntoView({block:'start'});
+$('pm').onclick=()=>{S.role='m';check()};$('pg').onclick=()=>{S.role='g';S.det='';check()};
+$('chk').oninput=e=>{const t=e.target;if(t.dataset.o)S.c.o[t.dataset.o]=t.value};
+$('chk').onchange=e=>{const t=e.target,f=t.files?.[0];if(t.id==='cv')S.c.v=+t.value;else if(f&&f.type.startsWith('image/')){PH[t.dataset.f]=URL.createObjectURL(f);S.c.f[t.dataset.f]=1;check()}};
 $('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=S.c,d=b.dataset;
  if(d.a){c.a[d.a]=d.v;check();$(b.id).focus({preventScroll:true})}
  else if(d.e){c.f[d.e]=1;check();$('ob'+d.e).focus({preventScroll:true})}
- else if(d.r){S.fix[d.r]=1;check()}
+ else if(d.d){S.det=d.d;check();topo();$('back').focus({preventScroll:true})}
+ else if(b.id==='back'){S.det='';check();$('pg').focus({preventScroll:true})}
  else if(b.id==='all'){I.forEach((_,i)=>c.a[i]=c.a[i]||'ok');check();$('all').focus({preventScroll:true})}
  else if(b.id==='send'){if(falta())return msg(1);
-  const n=new Date();S.sent.unshift({id:'s'+n.getTime(),p:VE[c.v][0],v:VE[c.v][1],mo:'Motorista 1',km:+String(c.km).replace(/\D/g,''),d:`Hoje, ${n.getHours()}h${String(n.getMinutes()).padStart(2,'0')}`,b:I.map((n,i)=>({n,i})).filter(x=>c.a[x.i]==='x').map(x=>({n:x.n,o:c.o[x.i],u:PH[x.i]}))});
-  for(const k in PH)delete PH[k];S.c=novo();S.role='g';check();$('chk').closest('.demo').scrollIntoView({block:'start'});$('pg').focus({preventScroll:true})}};
+  const n=new Date();S.sent.unshift({id:'s'+n.getTime(),p:VE[c.v][0],mo:'Motorista 1',d:`Hoje, ${n.getHours()}h${String(n.getMinutes()).padStart(2,'0')}`,b:I.map((_,i)=>i).filter(i=>c.a[i]==='x').map(i=>({i,o:c.o[i]||'',u:PH[i]}))});
+  for(const k in PH)delete PH[k];S.c=novo();S.role='g';S.det='';check();topo();$('pg').focus({preventScroll:true})}};
 
 /* Trajetória e formação */
-$('exp').innerHTML=[['Jul 2025 até hoje','Ultrapão Alimentos','Analista de Dados Sênior','Pedidos para rede de conveniência, Portal de Logística, check-up de frotas e modelagem do banco de dados com a TI. Entrei como Pleno e fui promovida.'],['Abr 2024 a jul 2025','Barbosa Supermercados','Analista de Dados','Automação dos dados de RH com Python e dashboard de pessoas no Power BI para a rede.'],['Fev 2020 a jul 2023','SumUp','Analista de Dados, CRM e Risco e Fraude','Em dados desde maio de 2021. Dashboards no Tableau sobre a percepção dos clientes, análise de campanhas e indicadores de fraude com SQL no Snowflake.']]
+$('exp').innerHTML=[['Jul 2025 até hoje','Ultrapão Alimentos','Analista de Dados Sênior','Pedidos para rede de conveniência, Portal de Logística, Easy Checklist e modelagem do banco de dados com a TI. Entrei como Pleno e fui promovida.'],['Abr 2024 a jul 2025','Barbosa Supermercados','Analista de Dados','Automação dos dados de RH com Python e dashboard de pessoas no Power BI para a rede.'],['Fev 2020 a jul 2023','SumUp','Analista de Dados, CRM e Risco e Fraude','Em dados desde maio de 2021. Dashboards no Tableau sobre a percepção dos clientes, análise de campanhas e indicadores de fraude com SQL no Snowflake.']]
 .map(([d,e,c,t])=>`<li><span class="m">${d}</span><span><strong>${e}</strong><br>${c}<br><span class="m">${t}</span></span></li>`).join('');
 const U='https://www.suellendados.com/certificados/';
 $('cert').innerHTML='<li><span class="cert"><span>2027</span><span><strong>Tecnólogo em Banco de Dados</strong><small>Descomplica, conclusão prevista para dezembro</small></span><span>Em curso</span></span></li>'+[['2026','Modelling Data Developer','Descomplica Faculdade Digital','240 h','modelling-data-developer.png'],['2025','Programming and Communication','Descomplica Faculdade Digital','160 h','programming-and-communication.png'],['2025','Math Computing Basics','Descomplica Faculdade Digital','160 h','math-computing-basics.png'],['2023','Data Analytics','Tera','Formação','data-analytics-tera.jpg']]
 .map(([a,n,e,h,f])=>`<li><a class="cert" href="${U+f}"><span>${a}</span><span><strong>${n}</strong><small>${e}, ver certificado</small></span><span>${h}</span></a></li>`).join('');
 
-const start=d=>{Object.assign(S,d);if(!S.c.a){S.c=novo();S.c.km='48.352';S.c.a={0:'ok',1:'ok',2:'x'};S.c.o={2:'Pneu dianteiro direito com desgaste na lateral.'}}
+const start=d=>{Object.assign(S,d);if(S.c.z!==2){S.c=novo();S.sent=[];S.role='g';S.c.a={0:'x',1:'ok'}}
  for(const i of['mes','un','fro','reg','dias'])$(i).value=S[i];portal();pedido();people();check()};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data??{});
 }
