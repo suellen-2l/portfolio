@@ -321,8 +321,16 @@ $('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=S.c
 /* Trajetória e formação */
 $('exp').innerHTML=[['Jul 2025 até hoje','Ultrapão Alimentos','Analista de Dados Sênior','Pedidos para rede de conveniência, Portal de Logística, Easy Checklist e modelagem do banco de dados com a TI. Entrei como Pleno e fui promovida.'],['Abr 2024 a jul 2025','Barbosa Supermercados','Analista de Dados','Automação dos dados de RH com Python e dashboard de pessoas no Power BI para a rede.'],['Fev 2020 a jul 2023','SumUp','Analista de Dados, CRM e Risco e Fraude','Em dados desde maio de 2021. Dashboards no Tableau sobre a percepção dos clientes, análise de campanhas e indicadores de fraude com SQL no Snowflake.']]
 .map(([d,e,c,t])=>`<li><span class="m">${d}</span><span><strong>${e}</strong><br>${c}<br><span class="m">${t}</span></span></li>`).join('');
-const U='https://www.suellendados.com/certificados/';
-$('cert').innerHTML='<li><span class="cert"><span>2027</span><span><strong>Tecnólogo em Banco de Dados</strong><small>Descomplica, conclusão prevista para dezembro</small></span><span>Em curso</span></span></li>'+[['2026','Modelling Data Developer','Descomplica Faculdade Digital','240 h','modelling-data-developer.png'],['2025','Programming and Communication','Descomplica Faculdade Digital','160 h','programming-and-communication.png'],['2025','Math Computing Basics','Descomplica Faculdade Digital','160 h','math-computing-basics.png'],['2023','Data Analytics','Tera','Formação','data-analytics-tera.jpg']]
+const U='certificados/';
+$('cert').innerHTML='<li><span class="cert"><span>2027</span><span><strong>Tecnólogo em Banco de Dados</strong><small>Descomplica, conclusão prevista para dezembro</small></span><span>Em curso</span></span></li>'+[
+['2026','Developer Thinking','Descomplica Faculdade Digital','160 h','developer-thinking.png'],
+['2026','Modelling Data Developer','Descomplica Faculdade Digital','240 h','modelling-data-developer.png'],
+['2025','Math Computing Basics','Descomplica Faculdade Digital','160 h','math-computing-basics.png'],
+['2025','Programming and Communication','Descomplica Faculdade Digital','240 h','programming-and-communication.png'],
+['2025','Ferramentas e Aplicações da Inteligência Artificial','Descomplica Faculdade Digital','10 h','ferramentas-aplicacoes-ia.png'],
+['2025','OKRs: Da Missão à Ação','Qulture.Rocks','8 h','okr-qulture-rocks.png'],
+['2023','Data Analytics','Tera','Formação','data-analytics-tera.jpg'],
+['2021','Excel Básico, Intermediário e Avançado','Treinatown','45 h','excel-treinatown.png']]
 .map(([a,n,e,h,f])=>`<li><a class="cert" href="${U+f}"><span>${a}</span><span><strong>${n}</strong><small>${e}, ver certificado</small></span><span>${h}</span></a></li>`).join('');
 
 const start=d=>{Object.assign(S,d);if(S.c.z!==2){S.c=novo();S.sent=[];S.role='g';S.c.a={0:'x',1:'ok'}}
