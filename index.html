@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suellen Oliveira, analista de dados</title>
+<meta name="description" content="Portfólio de Suellen Oliveira, analista de dados sênior. Projetos de logística, varejo e RH com demonstrações interativas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f1e9;--ink:#11110f;--mut:#57564f;--line:#cfccc0;--lime:#c8ff46;--green:#4a7300;--card:#fff;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:20px;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:4px}p{max-width:66ch}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+button,select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.hero>div{padding:clamp(36px,6vw,84px) max(5vw,16px)}
+.hero .t{display:grid;gap:24px;align-content:center;justify-items:start}
+.hero .p{background:var(--lime);display:grid;gap:20px;align-content:center}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.6vw,8px);max-width:360px}
+.dots i{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:3px}.dots i.on{background:var(--ink)}
+.big{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:600;letter-spacing:-.05em}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;font-weight:500}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Principal"><b>Suellen Oliveira</b><a href="#cases">Projetos</a><a href="#sobre">Trajetória</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+<header class="hero">
+<div class="t">
+<h1>Analista de dados que constrói do banco ao painel</h1>
+<p>Sou analista de dados sênior. Integro fontes, organizo a base e entrego a ferramenta que a equipe usa no dia a dia, em varejo, logística, fintech e RH.</p>
+<a class="cta" href="#cases">Ver os projetos</a>
+</div>
+<div class="p">
+<div class="big">67%</div>
+<p><strong>menos devoluções em uma rede de lojas de conveniência</strong> depois que reconstruí e automatizei o modelo diário de pedidos.</p>
+<div class="dots" id="dots" role="img" aria-label="Grade de 100 quadrados: 33 cheios e 67 vazios"></div>
+<p style="font-size:15px">De cada 100 devolvidos antes, 33 continuaram a voltar (quadrados cheios).</p>
+</div>
+</header>
+
+<style>
+.case{border-top:1px solid var(--ink);padding-top:28px;margin-top:clamp(48px,7vw,96px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px);margin-bottom:32px}
+.top>div{display:grid;gap:16px;align-content:start}.top dl{margin:0;display:grid;gap:16px}dt{font-weight:600}dd{margin:2px 0 0;color:var(--mut);max-width:66ch}
+.stack{color:var(--mut);font-size:15px}
+.demo{background:var(--card);border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.demo>header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid var(--line)}
+.demo>header h3{margin-right:auto;align-self:center}
+.demo label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.demo .b{padding:clamp(16px,2.4vw,28px);display:grid;gap:28px}
+.note{font-size:14px;color:var(--mut);padding:12px clamp(16px,2.4vw,28px);background:#f8f7f2;border-top:1px solid var(--line);max-width:none}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px}.k div{font-size:14px;color:var(--mut)}
+.k b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.15;color:var(--ink);font-weight:600;letter-spacing:-.03em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.4vw,18px);height:260px;border-bottom:1px solid var(--ink)}
+.bars div{display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bars i{display:block;width:100%;max-width:64px;background:var(--ink);border-radius:4px 4px 0 0;margin-top:4px}.bars .mx i{background:var(--green)}
+.mon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.4vw,18px);text-align:center;font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<section class="band" id="cases"><div class="in">
+<h2>Projetos</h2>
+<p style="margin-top:14px">Quatro soluções que construí para operações reais. As telas abaixo funcionam: use os filtros e preencha o checklist. Para proteger as empresas, os dados das telas são fictícios. Os resultados descritos são reais.</p>
+
+<article class="case">
+<div class="top"><div><h2>Portal de Logística</h2><p>Portal interno de uma indústria de alimentos que reúne roteirização, monitoramento, frota e comercial a partir das viagens e notas fiscais.</p><p class="stack">Node.js, PostgreSQL, modelagem relacional, ETL</p></div>
+<dl><div><dt>O problema</dt><dd>Os dados da operação ficavam em um único bloco no banco. As telas demoravam a abrir e cada envio de arquivo reprocessava tudo.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Desenhei um modelo com uma tabela por assunto, migrei o histórico conferindo indicador por indicador e levei os cálculos para o banco.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">Os envios de arquivos e as telas ficaram bem mais rápidos.</strong> Todas as páginas passaram a ler direto das tabelas novas.</dd></div></dl></div>
+<div class="demo"><header><h3>Portal de Logística</h3>
+<label>Período<select id="mes"><option value="">Jul a dez</option><option value="0">Julho</option><option value="1">Agosto</option><option value="2">Setembro</option><option value="3">Outubro</option><option value="4">Novembro</option><option value="5">Dezembro</option></select></label>
+<label>Unidade<select id="un"><option value="">Todas</option><option>CD Leste</option><option>CD Oeste</option></select></label>
+<label>Frota<select id="fro"><option value="">Todas</option><option>Própria</option><option>Terceiro</option><option>Agregado</option></select></label></header>
+<div class="b"><div class="seg" id="aba" role="group" aria-label="Página do portal"></div><div class="b" id="por" style="padding:0"></div></div>
+<p class="note">Demonstração com dados fictícios. Rotas, volumes e valores não são da empresa.</p></div>
+</article>
+
+<article class="case">
+<div class="top"><div><h2>Pedidos diários para uma rede de conveniência</h2><p>Modelo que gera o pedido de cada loja e item, todos os dias, em uma indústria de alimentos.</p><p class="stack">Excel, VBA, Power Query</p></div>
+<dl><div><dt>O problema</dt><dd>O pedido era montado à mão, com lacunas, e parte do que chegava às lojas voltava.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Reconstruí o modelo com estoque, vendas diárias, capacidade por loja e produto, e localização. O time de Supply do cliente valida os parâmetros.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">O volume de devoluções caiu 67%.</strong> O plano é revisto toda semana com os líderes do cliente e a logística da indústria.</dd></div></dl></div>
+<div class="demo"><header><h3>Pedido sugerido por loja</h3><label>Dias de venda a cobrir<input type="range" id="dias" min="1" max="5" style="width:200px;height:32px;accent-color:var(--ink)"></label><b id="dv" style="min-width:5ch;align-self:center"></b></header>
+<div class="b"><table class="cards"><thead><tr><th>Loja</th><th class="n">Venda por dia</th><th class="n">Estoque</th><th class="n">Capacidade</th><th class="n">Pedido</th></tr></thead><tbody id="ped"></tbody></table><p id="pt" role="status"></p></div>
+<p class="note">Exemplo simplificado, com dados e regra fictícios: o pedido cobre os dias escolhidos, desconta o estoque e para no limite da loja.</p></div>
+</article>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,4vw,56px)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 76px;gap:12px;align-items:center;padding:9px 0;font-size:15px}
+.tr{position:relative;height:18px;background:#eceae1;border-radius:0 4px 4px 0}.tr i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:0 4px 4px 0}
+.tr u{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:var(--green);outline:2px solid #fff}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin:8px 0}.key i{display:inline-block;margin-right:7px;vertical-align:middle}
+.demo table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{text-align:left;padding:9px 6px 9px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mut)}.hj{border-bottom:1px solid var(--line);grid-template-columns:150px minmax(0,1fr) 90px!important}small{font-size:14px}.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0}
+@media(max-width:600px){.hj{grid-template-columns:105px minmax(0,1fr) 80px!important}.cards thead{display:none}.cards tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:2px 0;text-align:left}.cards td:first-child{grid-column:1/-1;font-weight:600}.cards td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:96px minmax(0,1fr) 64px}}
+</style>
+<article class="case">
+<div class="top"><div><h2>People Analytics para 37 lojas</h2><p>Fonte única para acompanhar o quadro de colaboradores e a necessidade de contratação de uma rede de supermercados.</p><p class="stack">Python, API do PandaPé, Power BI</p></div>
+<dl><div><dt>O problema</dt><dd>Recrutamento e Departamento Pessoal tinham bases separadas, sem uma leitura confiável por loja, região, setor e cargo.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Integrei a API do PandaPé às bases do DP com Python. Extraí, limpei e validei os dados, e modelei tudo em star schema para o Power BI.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">O preparo dos dados passou de 4 dias para 3 horas.</strong> O RH das lojas adotou o dashboard, que também entrou nas reuniões de diretoria para orientar contratações e excedentes.</dd></div></dl></div>
+<div class="demo"><header><h3>Quadro de colaboradores</h3>
+<label>Região<select id="reg"><option value="">Todas</option><option>Capital</option><option>Litoral</option><option>Interior</option></select></label>
+<label>Loja<select id="loj"></select></label></header>
+<div class="b"><div class="k" id="k2"></div><div class="two">
+<div><h3>Quadro atual e aprovado por setor</h3><div class="key"><span><i style="width:16px;height:10px;background:var(--ink)"></i>Atual</span><span><i style="width:4px;height:16px;background:var(--green)"></i>Aprovado</span></div><div id="set"></div></div>
+<div><h3>Lojas com mais vagas abertas</h3><table><thead><tr><th>Loja</th><th>Região</th><th class="n">Vagas</th></tr></thead><tbody id="top"></tbody></table></div></div></div>
+<p class="note">Demonstração com 12 lojas e dados fictícios. Nenhum número é da empresa.</p></div>
+</article>
+
+<style>
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.det{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:end;background:#faf1ef;padding:14px;border-radius:6px}
+.demo input:not([type=range]):not([type=file]){font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--ink);border-radius:4px;padding:0 12px;background:#fff;color:var(--ink)}
+.bad[aria-pressed=true]{background:var(--red);border-color:var(--red)}.up{display:inline-flex!important;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)!important;font-size:16px!important;cursor:pointer}.up:focus-within{outline:3px solid var(--green)}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.go{background:var(--ink);color:#fff;font-weight:500;padding:0 22px}.st{font-weight:600}.st.r{color:var(--red)}.st.g{color:var(--green)}.st.y{color:#7a5200}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grp{font-weight:600;margin:22px 0 2px}.vis{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:12px}.vis>div:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center}.vis img{width:96px;height:72px;object-fit:cover;border-radius:4px}
+@media(max-width:760px){.f3,.det{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr)}.vis>div:first-child{grid-template-columns:minmax(0,1fr) auto}.vis button{grid-column:1/-1}}
+</style>
+<article class="case">
+<div class="top"><div><h2>Check-up de frotas</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">React, TypeScript, Supabase, PostgreSQL</p></div>
+<dl><div><dt>O problema</dt><dd>As verificações eram manuais e os registros ficavam dispersos, sem um padrão que mostrasse falhas antes da viagem.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Modelei o banco e desenvolvi a aplicação para celular e computador, com acesso por perfil, checklists dinâmicos e fotos como evidência.</dd></div>
+<div><dt>O que mudou</dt><dd>Vistorias, pendências e ocorrências ficaram em um só lugar, com um caminho próprio para o motorista e outro para o gestor.</dd></div></dl></div>
+<div class="demo"><header><h3>Check-up da frota</h3><div class="seg" role="group" aria-label="Perfil"><button id="pm">Motorista</button><button id="pg">Gestor</button></div></header>
+<div class="b" id="chk"></div>
+<p class="note">Demonstração com pessoas, veículos e regras fictícios. A foto que você escolher fica só no seu navegador. Envie uma vistoria e veja a chegada na visão do gestor.</p></div>
+</article>
+</div></section>
+
+<style>
+.dark{background:var(--ink);color:#f3f1e9}.dark dd,.dark .m{color:#c4c2b8}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px clamp(28px,5vw,72px)}.split>div{display:grid;gap:22px;align-content:start}
+.split ul{list-style:none;padding:0}.split li{border-bottom:1px solid var(--line)}#exp li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-color:#45443e}
+.cert{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;padding:16px 0;text-decoration:none}.cert:hover strong{text-decoration:underline}.cert small{display:block;font-size:15px;color:var(--mut)}
+@media(max-width:760px){#exp li{grid-template-columns:minmax(0,1fr)!important}.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="sobre"><div class="in split">
+<h2>Comecei ouvindo clientes. Hoje analiso os dados deles.</h2>
+<div><p>Minha trajetória começou no atendimento e em áreas administrativas. Foi ali que aprendi a entender processos e a traduzir o que as pessoas precisam.</p>
+<ul id="exp"></ul>
+<p class="m">Trabalho com SQL (PostgreSQL, BigQuery, Snowflake), Python, Power BI, Tableau, Looker Studio, Excel e VBA.</p></div>
+</div></section>
+
+<section class="band" id="formacao"><div class="in split">
+<h2>Formação</h2>
+<ul id="cert"></ul>
+</div></section>
+</main>
+
+<footer class="band" id="contato" style="background:var(--lime)"><div class="in" style="display:grid;gap:18px;justify-items:start">
+<h2>Vamos conversar sobre a sua vaga em dados ou BI</h2>
+<a href="mailto:suellen.datagrowth@gmail.com" style="font-size:clamp(18px,2.6vw,26px);font-weight:500;overflow-wrap:anywhere">suellen.datagrowth@gmail.com</a>
+<a href="https://www.linkedin.com/in/oliveirasuellen" style="font-size:18px;font-weight:500">LinkedIn: oliveirasuellen</a>
+<p style="font-size:15px">© 2026 Suellen Oliveira</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),nf=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=n=>nf(n)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=(a,w)=>{let r=rnd()*w.reduce((x,y)=>x+y);return a[w.findIndex(x=>(r-=x)<0)]};
+$('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<33?'on':''}"></i>`).join('');
+const S={aba:0,mes:'',un:'',fro:'',met:0,dias:3,reg:'',loj:'',role:'m',c:{},sent:[],fix:{}};
+const kpi=a=>`<div class="k">${a.map(([v,n])=>`<div><b>${v}</b>${n}</div>`).join('')}</div>`;
+const bar=(n,v,mx,t,mk)=>`<div class="row" title="${n}: ${t}"><span>${n}</span><div class="tr"><i style="width:${v/mx*100}%"></i>${mk?`<u style="left:${mk/mx*100}%"></u>`:''}</div><span>${t}</span></div>`;
+
+/* Portal: uma linha por viagem, todos os indicadores saem dela */
+const M=['jul','ago','set','out','nov','dez'],CAP={Fiorino:600,HR:1500,VUC:3000,'3/4':4000},RT=['Zona Leste','Zona Sul','ABC','Alto Tietê','Vale'],TC=['Supermercado','Conveniência','Padaria','Atacado'],V=[];
+M.forEach((_,m)=>{for(let i=0;i<150+m*7;i++){
+ const f=pick(['Própria','Terceiro','Agregado'],[42+m*3,34,20]),t=pick(Object.keys(CAP),[2,3,5,4]),r=pick(RT,[5,4,4,3,2]),nt=8+Math.floor(rnd()*13);
+ const dt=rnd()<.09?1:0,dp=rnd()<.13?1:0,re=rnd()<.2?1:0,at=Math.floor(rnd()*rnd()*3.2);
+ V.push({m,f,t,r,u:rnd()<.62?'CD Leste':'CD Oeste',c:pick(TC,[5,4,2,2]),oc:Math.min(1,.64+m*.014+rnd()*.32-(t==='Fiorino'?.08:0)),mi:270+RT.indexOf(r)*28+rnd()*120,nt,dt,dp,re,ot:Math.max(0,nt-dt-dp-re-at),va:nt*(620+rnd()*700)})}});
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0),hm=x=>`${Math.floor(x/60)}h${String(Math.round(x%60)).padStart(2,'0')}`;
+const MT=[['Viagens',a=>a.length,nf],['Ocupação',a=>a.length?sum(a,'oc')/a.length*100:0,pc],['Frota própria',a=>a.length?a.filter(x=>x.f==='Própria').length/a.length*100:0,pc],['Tempo em rota',a=>a.length?sum(a,'mi')/a.length:0,hm]];
+const HJ=[['Zona Leste','CD Leste','Própria','3/4',14,14,0],['ABC','CD Leste','Terceiro','VUC',12,9,0],['Zona Sul','CD Oeste','Própria','VUC',16,11,1],['Alto Tietê','CD Leste','Agregado','HR',10,4,0],['Vale','CD Oeste','Terceiro','3/4',18,7,1],['ABC','CD Oeste','Própria','Fiorino',8,8,0]];
+function portal(){
+ $('aba').innerHTML=['Roteirização','Monitoramento','Frota','Comercial'].map((n,i)=>`<button id="ab${i}" data-i="${i}" aria-pressed="${i===S.aba}">${n}</button>`).join('');
+ const B=V.filter(x=>(!S.un||x.u===S.un)&&(!S.fro||x.f===S.fro)),A=B.filter(x=>S.mes===''||x.m===+S.mes);let h='';
+ if(S.aba===0){
+  const [n,g,f]=MT[S.met],d=M.map((_,i)=>g(B.filter(x=>x.m===i))),mx=Math.max(...d)||1;
+  h=kpi(MT.map(([n,g,f])=>[f(g(A)),n==='Ocupação'?'Ocupação média (meta 80%)':n==='Tempo em rota'?'Tempo médio em rota':n]))+
+  `<div><div class="seg" role="group" aria-label="Indicador do gráfico">${MT.map(([n],i)=>`<button id="mt${i}" data-m="${i}" aria-pressed="${i===S.met}">${n}</button>`).join('')}</div><p style="margin:18px 0 12px;font-weight:600">${n} por mês</p>
+  <div class="bars">${d.map((v,i)=>`<div class="${S.mes!==''&&+S.mes===i?'mx':''}" title="${M[i]}: ${f(v)}">${f(v)}<i style="height:${v/mx*86}%"></i></div>`).join('')}</div><div class="mon">${M.map(m=>`<span>${m}</span>`).join('')}</div></div>
+  <div><h3>Resultado por rota</h3><table><thead><tr><th>Rota</th><th class="n">Viagens</th><th class="n">Ocupação</th><th class="n">Tempo</th></tr></thead><tbody>${RT.map(r=>{const a=A.filter(x=>x.r===r);return`<tr><td>${r}</td><td class="n">${a.length}</td><td class="n">${pc(MT[1][1](a))}</td><td class="n">${hm(MT[3][1](a))}</td></tr>`}).join('')}</tbody></table></div>`;
+ }else if(S.aba===1){
+  const a=HJ.filter(x=>(!S.un||x[1]===S.un)&&(!S.fro||x[2]===S.fro)),fe=a.filter(x=>x[4]===x[5]).length;
+  h=kpi([[a.length-fe,'Em rota agora'],[fe,'Concluídas hoje'],[a.reduce((s,x)=>s+x[4]-x[5],0),'Notas a entregar'],[a.filter(x=>x[6]).length,'Viagens atrasadas']])+
+  `<div><h3>Viagens de hoje</h3><p style="font-size:15px;color:var(--mut);margin:6px 0 8px">Notas entregues em cada viagem. O filtro de período não se aplica aqui.</p>${a.map(x=>{const s=x[4]===x[5]?['g','Concluída']:x[6]?['r','Atrasada']:['','Em rota'];return`<div class="row hj"><span>${x[0]}<br><small>${x[3]}, ${x[2].toLowerCase()}</small></span><div class="tr"><i style="width:${x[5]/x[4]*100}%"></i></div><span>${x[5]} de ${x[4]}<br><small class="st ${s[0]}">${s[1]}</small></span></div>`}).join('')||'<p>Nenhuma viagem com esses filtros.</p>'}</div>`;
+ }else if(S.aba===2){
+  const T=Object.keys(CAP);
+  h=kpi([[nf(A.length),'Viagens'],...['Própria','Terceiro','Agregado'].map(f=>[pc(A.length?A.filter(x=>x.f===f).length/A.length*100:0),f])])+
+  `<div class="two"><div><h3>Ocupação média por tipo de veículo</h3><div class="key"><span><i style="width:4px;height:16px;background:var(--green)"></i>Meta de 80%</span></div>${T.map(t=>{const v=MT[1][1](A.filter(x=>x.t===t));return bar(t,v,100,pc(v),80)}).join('')}</div>
+  <div><h3>Viagens por tipo</h3><table><thead><tr><th>Tipo</th><th class="n">Capacidade</th><th class="n">Viagens</th></tr></thead><tbody>${T.map(t=>`<tr><td>${t}</td><td class="n">${nf(CAP[t])} kg</td><td class="n">${A.filter(x=>x.t===t).length}</td></tr>`).join('')}</tbody></table></div></div>`;
+ }else{
+  const n=sum(A,'nt')||1,re=sum(A,'re'),dp=sum(A,'dp'),dt=sum(A,'dt'),st=[['Entregue',n-re-dp-dt],['Reentrega',re],['Dev. parcial',dp],['Dev. total',dt]],vc=TC.map(c=>[c,sum(A.filter(x=>x.c===c),'va')/1000]).sort((a,b)=>b[1]-a[1]),mx=vc[0][1]||1;
+  h=kpi([[nf(sum(A,'nt')),'Notas fiscais'],[nf(sum(A,'ot')/n*100,1)+'%','OTIF, no prazo e completo'],[nf(re/n*100,1)+'%','Reentrega'],[nf((dp+dt)/n*100,1)+'%','Devolução']])+
+  `<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div><h3>Valor por tipo de cliente</h3><p style="font-size:14px;color:var(--mut);margin-bottom:6px">Em R$ mil</p>${vc.map(([c,v])=>bar(c,v,mx,nf(v))).join('')}</div><div><h3>Status final das notas</h3><table><thead><tr><th>Status</th><th class="n">Notas</th><th class="n">Parte do total</th></tr></thead><tbody>${st.map(([s,q])=>`<tr><td>${s}</td><td class="n">${nf(q)}</td><td class="n">${nf(q/n*100,1)}%</td></tr>`).join('')}</tbody></table></div></div>`;
+ }
+ $('por').innerHTML=h;
+}
+$('aba').onclick=e=>{const b=e.target.closest('button');if(b){S.aba=+b.dataset.i;portal();$(b.id).focus()}};
+$('por').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.met=+b.dataset.m;portal();$(b.id).focus({preventScroll:true})}};
+for(const i of['mes','un','fro'])$(i).onchange=e=>{S[i]=e.target.value;portal()};
+
+/* Pedidos */
+const PD=[['Loja A',18,14,60],['Loja B',26,9,70],['Loja C',11,30,45],['Loja D',22,6,48],['Loja E',15,12,80]];
+function pedido(){
+ $('dv').textContent=S.dias+(S.dias===1?' dia':' dias');let t=0,l=0;
+ $('ped').innerHTML=PD.map(([n,v,e,c])=>{const w=Math.max(0,v*S.dias-e),q=Math.min(w,Math.max(0,c-e));t+=q;if(q<w)l++;return`<tr><td>${n}</td><td class="n" data-l="Venda por dia">${v}</td><td class="n" data-l="Estoque">${e}</td><td class="n" data-l="Capacidade">${c}</td><td class="n" data-l="Pedido"><b>${q}</b>${q<w?'<br><small>limite da loja</small>':''}</td></tr>`}).join('');
+ $('pt').textContent=`Total do pedido: ${t} unidades. ${l?(l===1?'1 loja chegou':l+' lojas chegaram')+' ao limite de espaço.':'Nenhuma loja chegou ao limite de espaço.'}`;
+}
+$('dias').oninput=e=>{S.dias=+e.target.value;pedido()};
+
+/* People Analytics */
+const D=['Frente de caixa','Mercearia','Perecíveis','Padaria','Administrativo'],L=Array.from({length:12},(_,i)=>({n:'Loja '+String(i+1).padStart(2,'0'),r:['Capital','Litoral','Interior'][i%3],
+ s:[34,22,26,14,9].map(b=>{const ap=Math.round(b*(.8+rnd()*.5));return{ap,at:ap+Math.round(rnd()*7-5)}})}));
+const vg=l=>l.s.reduce((s,x)=>s+Math.max(0,x.ap-x.at),0),ex=l=>l.s.reduce((s,x)=>s+Math.max(0,x.at-x.ap),0);
+function people(){
+ const R=L.filter(l=>!S.reg||l.r===S.reg);if(!R.some(l=>l.n===S.loj))S.loj='';
+ $('loj').innerHTML='<option value="">Todas</option>'+R.map(l=>`<option>${l.n}</option>`).join('');$('loj').value=S.loj;
+ const A=R.filter(l=>!S.loj||l.n===S.loj),add=f=>A.reduce((s,l)=>s+f(l),0);
+ $('k2').innerHTML=[[add(l=>sum(l.s,'at')),'Quadro atual'],[add(l=>sum(l.s,'ap')),'Quadro aprovado'],[add(vg),'Vagas abertas'],[add(ex),'Excedentes']].map(([v,n])=>`<div><b>${nf(v)}</b>${n}</div>`).join('');
+ const d=D.map((n,i)=>({n,at:add(l=>l.s[i].at),ap:add(l=>l.s[i].ap)})),mx=Math.max(...d.flatMap(x=>[x.at,x.ap]))*1.04;
+ $('set').innerHTML=d.map(x=>bar(x.n,x.at,mx,`${x.at} / ${x.ap}`,x.ap)).join('');
+ $('top').innerHTML=[...R].sort((a,b)=>vg(b)-vg(a)).slice(0,5).map(l=>`<tr><td>${l.n}</td><td>${l.r}</td><td class="n">${vg(l)}</td></tr>`).join('');
+}
+for(const i of['reg','loj'])$(i).onchange=e=>{S[i]=e.target.value;people()};
+
+/* Check-up: item crítico com avaria bloqueia o veículo */
+const VE=[['DEM-5E06','VUC',48210],['DEM-1A02','Fiorino',91375],['DEM-3C04','3/4',126840]];
+const G=[['Iluminação',['Faróis','Setas e luz de freio']],['Rodagem',['Pneus','Estepe, macaco e chave']],['Mecânica',['Freios','Nível do óleo','Nível da água']],['Cabine e segurança',['Retrovisores','Limpador de para-brisa','Cinto de segurança','Extintor']],['Baú',['Portas e travas','Limpeza interna']]],CR=['Faróis','Setas e luz de freio','Pneus','Freios','Cinto de segurança'];
+const I=G.flatMap(g=>g[1]),PH={};
+const BASE=[{id:'h1',p:'DEM-1A02',v:'Fiorino',mo:'Motorista 2',km:91375,d:'Hoje, 5h42',b:[]},{id:'h2',p:'DEM-3C04',v:'3/4',mo:'Motorista 3',km:126840,d:'Hoje, 5h20',b:[{n:'Limpador de para-brisa',o:'Palheta do lado direito não encosta no vidro.',f:0}]}];
+const novo=()=>({v:0,km:'',a:{},o:{},f:{}});
+const falta=()=>{const c=S.c,k=+String(c.km).replace(/\D/g,''),l=I.filter((_,i)=>!c.a[i]).length,b=I.map((_,i)=>i).filter(i=>c.a[i]==='x');
+ if(!k)return'Informe a quilometragem.';if(k<VE[c.v][2])return`A quilometragem não pode ser menor que a última, ${nf(VE[c.v][2])} km.`;
+ if(l)return l===1?'Falta 1 item.':`Faltam ${l} itens.`;if(b.some(i=>!(c.o[i]||'').trim()))return'Descreva cada avaria.';if(b.some(i=>!c.f[i]))return'Anexe a foto de cada avaria.';return''};
+const msg=e=>{const m=$('msg');if(m){m.textContent=falta()||'Tudo pronto para enviar.';m.style.color=e?'var(--red)':''}};
+function check(){
+ $('pm').setAttribute('aria-pressed',S.role==='m');$('pg').setAttribute('aria-pressed',S.role==='g');const c=S.c;let i=-1;
+ if(S.role==='m'){
+  $('chk').innerHTML=`<div class="f3"><label>Veículo<select id="cv">${VE.map((v,j)=>`<option value="${j}" ${j===+c.v?'selected':''}>${v[0]}, ${v[1]}</option>`).join('')}</select></label><label>Quilometragem atual<input id="ckm" inputmode="numeric" value="${esc(c.km)}" placeholder="Última: ${nf(VE[c.v][2])}"></label><label>Motorista<input id="cmo" value="Motorista 1" readonly></label></div>
+  <div>${G.map(([g,l])=>`<p class="grp">${g}</p>`+l.map(n=>{i++;const x=c.a[i]==='x';return`<div class="it"><span>${n}${CR.includes(n)?' <small style="color:var(--mut)">item crítico</small>':''}</span><span class="seg"><button id="o${i}" data-a="${i}" data-v="ok" aria-label="${n}: tudo certo" aria-pressed="${c.a[i]==='ok'}">Tudo certo</button><button id="x${i}" class="bad" data-a="${i}" data-v="x" aria-label="${n}: avaria" aria-pressed="${x}">Avaria</button></span>${x?`<div class="det">${PH[i]?`<img src="${PH[i]}" alt="Foto da avaria" style="width:64px;height:48px;object-fit:cover;border-radius:4px">`:'<span></span>'}<label>O que você viu?<input id="ob${i}" data-o="${i}" maxlength="140" value="${esc(c.o[i]||'')}"></label><span class="seg"><label class="up">${c.f[i]?'Trocar foto':'Escolher foto'}<input type="file" id="ft${i}" accept="image/*" data-f="${i}"></label>${c.f[i]?'<span style="align-self:center">Foto anexada</span>':`<button id="fe${i}" data-e="${i}">Usar foto de exemplo</button>`}</span></div>`:''}</div>`}).join('')).join('')}</div>
+  <div class="seg" style="align-items:center;gap:14px"><button class="go" id="send">Enviar vistoria</button><button id="all">Marcar o restante como tudo certo</button><span id="msg" role="status"></span></div>`;msg();
+ }else{
+  const A=[...S.sent,...BASE],st=x=>{const r=x.b.filter(b=>!S.fix[x.id+b.n]);return!r.length?['g','Liberado']:r.some(b=>CR.includes(b.n))?['r','Bloqueado']:['y','Com pendência']},n=k=>A.filter(x=>st(x)[0]===k).length;
+  $('chk').innerHTML=kpi([[A.length,'Vistorias hoje'],[n('g'),'Liberados'],[n('y'),'Com pendência'],[n('r'),'Bloqueados']])+`<div>${A.map(x=>{const s=st(x);return`<div class="vis"><div><span><b>${x.p}</b>, ${x.v}<br><small>${x.mo}, ${nf(x.km)} km</small></span><small>${x.d}</small><span class="st ${s[0]}">${s[1]}</span></div>${x.b.map(b=>`<div class="det" style="grid-column:auto">${b.u?`<img src="${b.u}" alt="Foto enviada">`:'<span></span>'}<span><b>${b.n}</b><br>${esc(b.o)}</span>${S.fix[x.id+b.n]?'<span class="st g">Resolvido</span>':`<button data-r="${esc(x.id+b.n)}">Marcar como resolvido</button>`}</div>`).join('')}</div>`}).join('')}</div>`;
+ }
+}
+$('pm').onclick=()=>{S.role='m';check()};$('pg').onclick=()=>{S.role='g';check()};
+$('chk').oninput=e=>{const t=e.target;if(t.id==='ckm')S.c.km=t.value;else if(t.dataset.o)S.c.o[t.dataset.o]=t.value;else return;msg()};
+$('chk').onchange=e=>{const t=e.target,f=t.files?.[0];if(t.id==='cv'){S.c.v=+t.value;check();$('cv').focus()}else if(f&&f.type.startsWith('image/')){PH[t.dataset.f]=URL.createObjectURL(f);S.c.f[t.dataset.f]=1;check()}};
+$('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=S.c,d=b.dataset;
+ if(d.a){c.a[d.a]=d.v;check();$(b.id).focus({preventScroll:true})}
+ else if(d.e){c.f[d.e]=1;check();$('ob'+d.e).focus({preventScroll:true})}
+ else if(d.r){S.fix[d.r]=1;check()}
+ else if(b.id==='all'){I.forEach((_,i)=>c.a[i]=c.a[i]||'ok');check();$('all').focus({preventScroll:true})}
+ else if(b.id==='send'){if(falta())return msg(1);
+  const n=new Date();S.sent.unshift({id:'s'+n.getTime(),p:VE[c.v][0],v:VE[c.v][1],mo:'Motorista 1',km:+String(c.km).replace(/\D/g,''),d:`Hoje, ${n.getHours()}h${String(n.getMinutes()).padStart(2,'0')}`,b:I.map((n,i)=>({n,i})).filter(x=>c.a[x.i]==='x').map(x=>({n:x.n,o:c.o[x.i],u:PH[x.i]}))});
+  for(const k in PH)delete PH[k];S.c=novo();S.role='g';check();$('chk').closest('.demo').scrollIntoView({block:'start'});$('pg').focus({preventScroll:true})}};
+
+/* Trajetória e formação */
+$('exp').innerHTML=[['Jul 2025 até hoje','Ultrapão Alimentos','Analista de Dados Sênior','Pedidos para rede de conveniência, Portal de Logística, check-up de frotas e modelagem do banco de dados com a TI. Entrei como Pleno e fui promovida.'],['Abr 2024 a jul 2025','Barbosa Supermercados','Analista de Dados','Automação dos dados de RH com Python e dashboard de pessoas no Power BI para a rede.'],['Fev 2020 a jul 2023','SumUp','Analista de Dados, CRM e Risco e Fraude','Em dados desde maio de 2021. Dashboards no Tableau sobre a percepção dos clientes, análise de campanhas e indicadores de fraude com SQL no Snowflake.']]
+.map(([d,e,c,t])=>`<li><span class="m">${d}</span><span><strong>${e}</strong><br>${c}<br><span class="m">${t}</span></span></li>`).join('');
+const U='https://www.suellendados.com/certificados/';
+$('cert').innerHTML='<li><span class="cert"><span>2027</span><span><strong>Tecnólogo em Banco de Dados</strong><small>Descomplica, conclusão prevista para dezembro</small></span><span>Em curso</span></span></li>'+[['2026','Modelling Data Developer','Descomplica Faculdade Digital','240 h','modelling-data-developer.png'],['2025','Programming and Communication','Descomplica Faculdade Digital','160 h','programming-and-communication.png'],['2025','Math Computing Basics','Descomplica Faculdade Digital','160 h','math-computing-basics.png'],['2023','Data Analytics','Tera','Formação','data-analytics-tera.jpg']]
+.map(([a,n,e,h,f])=>`<li><a class="cert" href="${U+f}"><span>${a}</span><span><strong>${n}</strong><small>${e}, ver certificado</small></span><span>${h}</span></a></li>`).join('');
+
+const start=d=>{Object.assign(S,d);if(!S.c.a){S.c=novo();S.c.km='48.352';S.c.a={0:'ok',1:'ok',2:'x'};S.c.o={2:'Pneu dianteiro direito com desgaste na lateral.'}}
+ for(const i of['mes','un','fro','reg','dias'])$(i).value=S[i];portal();pedido();people();check()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
