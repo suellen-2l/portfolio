@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suellen Oliveira, analista de dados</title>
-<meta name="description" content="Portfólio de Suellen Oliveira, analista de dados sênior. Projetos de logística, varejo e RH com demonstrações interativas.">
+<meta name="description" content="Portfólio de Suellen Oliveira, analista de dados. Projetos de logística, varejo e RH com demonstrações interativas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f3f1e9;--ink:#11110f;--mut:#57564f;--line:#cfccc0;--lime:#c8ff46;--green:#4a7300;--card:#fff;--red:#b3261e}
@@ -27,10 +27,16 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
 nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.hero>div{padding:clamp(36px,6vw,84px) max(5vw,16px)}
+.hero>div,.hero>section{padding:clamp(36px,6vw,84px) max(5vw,16px)}
 .hero .t{display:grid;gap:24px;align-content:center;justify-items:start}
-.hero .p{background:var(--lime);display:grid;gap:20px;align-content:center}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.6vw,8px);max-width:360px}
+.hero .p{background:var(--lime);display:grid;gap:22px;align-content:center;grid-template-columns:minmax(0,1fr)}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.sl::-webkit-scrollbar{display:none}
+.sl article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:18px;grid-template-rows:auto auto 1fr auto auto;padding:2px}
+.sl a{font-weight:500;justify-self:start;padding:6px 0}.cap{font-size:15px}.pic{display:grid;align-content:center;min-height:300px;max-width:400px}
+.cmp{display:grid;gap:6px;font-weight:500}.cmp i{height:52px;background:var(--ink);border-radius:0 4px 4px 0;margin-bottom:18px}
+.flow{display:grid;gap:8px;text-align:center}.flow div{display:flex;flex-wrap:wrap;gap:8px}.flow b{flex:1 1 40%;padding:11px 8px;border:1.5px solid var(--ink);border-radius:4px;font-weight:500;font-size:16px}.flow .k1{background:var(--ink);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctl button{background:transparent;min-width:44px}.ctl span{margin-left:6px;font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.5vw,7px);max-width:300px}
 .dots i{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:3px}.dots i.on{background:var(--ink)}
 .big{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:600;letter-spacing:-.05em}
 .cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;font-weight:500}
@@ -40,15 +46,30 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <header class="hero">
 <div class="t">
 <h1>Analista de dados que constrói do banco ao painel</h1>
-<p>Sou analista de dados sênior. Integro fontes, organizo a base e entrego a ferramenta que a equipe usa no dia a dia, em varejo, logística, fintech e RH.</p>
+<p>Sou analista de dados. Integro fontes, organizo a base e entrego a ferramenta que a equipe usa no dia a dia, em varejo, logística, fintech e mais.</p>
 <a class="cta" href="#cases">Ver os projetos</a>
 </div>
-<div class="p">
-<div class="big">67%</div>
-<p><strong>menos devoluções em uma rede de lojas de conveniência</strong> depois que reconstruí e automatizei o modelo diário de pedidos.</p>
-<div class="dots" id="dots" role="img" aria-label="Grade de 100 quadrados: 33 cheios e 67 vazios"></div>
-<p style="font-size:15px">De cada 100 devolvidos antes, 33 continuaram a voltar (quadrados cheios).</p>
+<section class="p" id="car" aria-roledescription="carrossel" aria-label="Destaques dos projetos">
+<div class="sl" id="sl" tabindex="0">
+<article aria-label="1 de 4"><div class="big">67%</div>
+<p><strong>menos devoluções em uma rede de lojas de conveniência</strong>, com o modelo diário de pedidos que desenvolvi.</p>
+<div class="pic"><div class="dots" id="dots" role="img" aria-label="Grade de 100 quadrados com 67 cheios"></div></div>
+<p class="cap">Queda de 67% na devolução de um período para o outro, exclusivamente no grupo de teste.</p><a href="#pedidos">Ver o projeto de pedidos</a></article>
+<article aria-label="2 de 4"><div class="big">3 horas</div>
+<p><strong>para preparar os dados de RH, que antes levavam 4 dias</strong>, em uma rede de supermercados.</p>
+<div class="pic"><div class="cmp" role="img" aria-label="Barra de 4 dias comparada a uma barra de 3 horas"><span>Antes, 4 dias</span><i style="width:100%"></i><span>Depois, 3 horas</span><i style="width:3.1%"></i></div></div>
+<p class="cap">Extração, limpeza e validação automatizadas com Python. Barras em dias corridos.</p><a href="#people">Ver o People Analytics</a></article>
+<article aria-label="3 de 4"><div class="big">4 áreas</div>
+<p><strong>consultando a mesma base no Portal de Logística</strong>, com atualização diária.</p>
+<div class="pic"><div class="flow" role="img" aria-label="Dois sistemas alimentam um banco de dados, que alimenta quatro áreas"><div><b>Sistema 1</b><b>Sistema 2</b></div><span>↓</span><div><b class="k1">Limpeza e banco de dados</b></div><span>↓</span><div class="q"><b>Roteirização</b><b>Monitoramento</b><b>Frota</b><b>Comercial</b></div></div></div>
+<p class="cap">Dados brutos de sistemas diferentes reunidos em um só lugar.</p><a href="#portal">Ver o Portal de Logística</a></article>
+<article aria-label="4 de 4"><div class="big">1 registro</div>
+<p><strong>para cada vistoria da frota, do motorista ao gestor</strong>, no lugar de verificações manuais dispersas.</p>
+<div class="pic"><div class="flow" role="img" aria-label="O motorista faz o checklist, anexa a foto da avaria e o gestor acompanha a pendência"><div><b>Motorista faz o checklist</b></div><span>↓</span><div><b>Foto registra a avaria</b></div><span>↓</span><div><b class="k1">Gestor acompanha a pendência</b></div></div></div>
+<p class="cap">Plataforma web para celular e computador, criada do zero.</p><a href="#checkup">Ver o check-up de frotas</a></article>
 </div>
+<div class="ctl"><button id="cp" aria-label="Destaque anterior">←</button><button id="cn" aria-label="Próximo destaque">→</button><button id="cs">Pausar</button><span id="ci">1 de 4</span></div>
+</section>
 </header>
 
 <style>
@@ -76,11 +97,11 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <h2>Projetos</h2>
 <p style="margin-top:14px">Quatro soluções que construí para operações reais. As telas abaixo funcionam: use os filtros e preencha o checklist. Para proteger as empresas, os dados das telas são fictícios. Os resultados descritos são reais.</p>
 
-<article class="case">
-<div class="top"><div><h2>Portal de Logística</h2><p>Portal interno de uma indústria de alimentos que reúne roteirização, monitoramento, frota e comercial a partir das viagens e notas fiscais.</p><p class="stack">Node.js, PostgreSQL, modelagem relacional, ETL</p></div>
-<dl><div><dt>O problema</dt><dd>Os dados da operação ficavam em um único bloco no banco. As telas demoravam a abrir e cada envio de arquivo reprocessava tudo.</dd></div>
-<div><dt>O que eu fiz</dt><dd>Desenhei um modelo com uma tabela por assunto, migrei o histórico conferindo indicador por indicador e levei os cálculos para o banco.</dd></div>
-<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">Os envios de arquivos e as telas ficaram bem mais rápidos.</strong> Todas as páginas passaram a ler direto das tabelas novas.</dd></div></dl></div>
+<article class="case" id="portal">
+<div class="top"><div><h2>Portal de Logística</h2><p>Portal interno de uma fábrica de alimentos que reúne dados de roteirização, monitoramento, frota e comercial a partir de dados brutos em sistemas diferentes.</p><p class="stack">Python, Node.js, PostgreSQL, modelagem relacional, ETL, IA</p></div>
+<dl><div><dt>O problema</dt><dd>Os dados da operação ficavam em dois sistemas. Para qualquer informação, era preciso baixar um novo relatório, fazer a limpeza e criar a visualização. Muitas vezes os dados não batiam, além da demora de todo o processo.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Criei o banco de dados a partir dos dados brutos dos sistemas, com um backend de limpeza em Python e atualização diária. A partir da base, fiz um site com os KPIs necessários e acompanhamentos específicos de outros setores, com consulta rápida e disponível o tempo todo.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">A informação passou a chegar mais rápido</strong>, com ações mais alinhadas aos acontecimentos do dia, menos retrabalho no tratamento de dados e insights diários para o time.</dd></div></dl></div>
 <div class="demo"><header><h3>Portal de Logística</h3>
 <label>Período<select id="mes"><option value="">Jul a dez</option><option value="0">Julho</option><option value="1">Agosto</option><option value="2">Setembro</option><option value="3">Outubro</option><option value="4">Novembro</option><option value="5">Dezembro</option></select></label>
 <label>Unidade<select id="un"><option value="">Todas</option><option>CD Leste</option><option>CD Oeste</option></select></label>
@@ -89,11 +110,11 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <p class="note">Demonstração com dados fictícios. Rotas, volumes e valores não são da empresa.</p></div>
 </article>
 
-<article class="case">
+<article class="case" id="pedidos">
 <div class="top"><div><h2>Pedidos diários para uma rede de conveniência</h2><p>Modelo que gera o pedido de cada loja e item, todos os dias, em uma indústria de alimentos.</p><p class="stack">Excel, VBA, Power Query</p></div>
-<dl><div><dt>O problema</dt><dd>O pedido era montado à mão, com lacunas, e parte do que chegava às lojas voltava.</dd></div>
-<div><dt>O que eu fiz</dt><dd>Reconstruí o modelo com estoque, vendas diárias, capacidade por loja e produto, e localização. O time de Supply do cliente valida os parâmetros.</dd></div>
-<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">O volume de devoluções caiu 67%.</strong> O plano é revisto toda semana com os líderes do cliente e a logística da indústria.</dd></div></dl></div>
+<dl><div><dt>O problema</dt><dd>O pedido era manual, com divergências, e parte do que chegava às lojas era devolvida.</dd></div>
+<div><dt>O que eu fiz</dt><dd>Desenvolvi um modelo com dados das redes, utilizando estoque, vendas diárias, capacidade por loja, produtos, pedidos abertos e localização. Os parâmetros foram validados algumas vezes com o time de Supply do cliente, para ajustes.</dd></div>
+<div><dt>O que mudou</dt><dd><strong style="color:var(--ink)">Em teste A/B, o volume de devoluções caiu 67%</strong> em relação ao período anterior no grupo de teste. O resultado era revisto toda semana com os líderes do cliente e a logística da indústria.</dd></div></dl></div>
 <div class="demo"><header><h3>Pedido sugerido por loja</h3><label>Dias de venda a cobrir<input type="range" id="dias" min="1" max="5" style="width:200px;height:32px;accent-color:var(--ink)"></label><b id="dv" style="min-width:5ch;align-self:center"></b></header>
 <div class="b"><table class="cards"><thead><tr><th>Loja</th><th class="n">Venda por dia</th><th class="n">Estoque</th><th class="n">Capacidade</th><th class="n">Pedido</th></tr></thead><tbody id="ped"></tbody></table><p id="pt" role="status"></p></div>
 <p class="note">Exemplo simplificado, com dados e regra fictícios: o pedido cobre os dias escolhidos, desconta o estoque e para no limite da loja.</p></div>
@@ -110,7 +131,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 @media(max-width:600px){.hj{grid-template-columns:105px minmax(0,1fr) 80px!important}.cards thead{display:none}.cards tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:2px 0;text-align:left}.cards td:first-child{grid-column:1/-1;font-weight:600}.cards td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:96px minmax(0,1fr) 64px}}
 </style>
-<article class="case">
+<article class="case" id="people">
 <div class="top"><div><h2>People Analytics para 37 lojas</h2><p>Fonte única para acompanhar o quadro de colaboradores e a necessidade de contratação de uma rede de supermercados.</p><p class="stack">Python, API do PandaPé, Power BI</p></div>
 <dl><div><dt>O problema</dt><dd>Recrutamento e Departamento Pessoal tinham bases separadas, sem uma leitura confiável por loja, região, setor e cargo.</dd></div>
 <div><dt>O que eu fiz</dt><dd>Integrei a API do PandaPé às bases do DP com Python. Extraí, limpei e validei os dados, e modelei tudo em star schema para o Power BI.</dd></div>
@@ -133,7 +154,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grp{font-weight:600;margin:22px 0 2px}.vis{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:12px}.vis>div:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center}.vis img{width:96px;height:72px;object-fit:cover;border-radius:4px}
 @media(max-width:760px){.f3,.det{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr)}.vis>div:first-child{grid-template-columns:minmax(0,1fr) auto}.vis button{grid-column:1/-1}}
 </style>
-<article class="case">
+<article class="case" id="checkup">
 <div class="top"><div><h2>Check-up de frotas</h2><p>Plataforma web, criada do zero, para a vistoria preventiva dos veículos de uma indústria de alimentos.</p><p class="stack">React, TypeScript, Supabase, PostgreSQL</p></div>
 <dl><div><dt>O problema</dt><dd>As verificações eram manuais e os registros ficavam dispersos, sem um padrão que mostrasse falhas antes da viagem.</dd></div>
 <div><dt>O que eu fiz</dt><dd>Modelei o banco e desenvolvi a aplicação para celular e computador, com acesso por perfil, checklists dinâmicos e fotos como evidência.</dd></div>
@@ -155,7 +176,7 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 <h2>Comecei ouvindo clientes. Hoje analiso os dados deles.</h2>
 <div><p>Minha trajetória começou no atendimento e em áreas administrativas. Foi ali que aprendi a entender processos e a traduzir o que as pessoas precisam.</p>
 <ul id="exp"></ul>
-<p class="m">Trabalho com SQL (PostgreSQL, BigQuery, Snowflake), Python, Power BI, Tableau, Looker Studio, Excel e VBA.</p></div>
+<p class="m">Trabalho com SQL (PostgreSQL, BigQuery, Snowflake), Python, Power BI, Tableau, Looker Studio, Excel, VBA e IA.</p></div>
 </div></section>
 
 <section class="band" id="formacao"><div class="in split">
@@ -176,10 +197,20 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 const $=i=>document.getElementById(i),nf=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=n=>nf(n)+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=(a,w)=>{let r=rnd()*w.reduce((x,y)=>x+y);return a[w.findIndex(x=>(r-=x)<0)]};
-$('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<33?'on':''}"></i>`).join('');
+$('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<67?'on':''}"></i>`).join('');
 const S={aba:0,mes:'',un:'',fro:'',met:0,dias:3,reg:'',loj:'',role:'m',c:{},sent:[],fix:{}};
 const kpi=a=>`<div class="k">${a.map(([v,n])=>`<div><b>${v}</b>${n}</div>`).join('')}</div>`;
 const bar=(n,v,mx,t,mk)=>`<div class="row" title="${n}: ${t}"><span>${n}</span><div class="tr"><i style="width:${v/mx*100}%"></i>${mk?`<u style="left:${mk/mx*100}%"></u>`:''}</div><span>${t}</span></div>`;
+
+/* Carrossel */
+const sl=$('sl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let cu=0,run=!still,hold=false;
+const go=i=>{cu=(i+4)%4;sl.scrollTo({left:cu*sl.clientWidth,behavior:still?'auto':'smooth'})},lab=()=>{$('cs').textContent=run?'Pausar':'Passar sozinho'},stop=()=>{run=false;lab()};
+sl.onscroll=()=>{cu=Math.round(sl.scrollLeft/sl.clientWidth);$('ci').textContent=cu+1+' de 4'};
+$('cp').onclick=()=>{stop();go(cu-1)};$('cn').onclick=()=>{stop();go(cu+1)};$('cs').onclick=()=>{run=!run;lab()};
+sl.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===sl){e.preventDefault();stop();go(cu+d)}};
+sl.addEventListener('pointerdown',stop);sl.addEventListener('focusin',()=>hold=true);sl.addEventListener('focusout',()=>hold=false);
+$('car').onmouseenter=()=>hold=true;$('car').onmouseleave=()=>hold=false;addEventListener('resize',()=>sl.scrollTo({left:cu*sl.clientWidth}));
+setInterval(()=>{if(run&&!hold&&!document.hidden)go(cu+1)},7000);lab();
 
 /* Portal: uma linha por viagem, todos os indicadores saem dela */
 const M=['jul','ago','set','out','nov','dez'],CAP={Fiorino:600,HR:1500,VUC:3000,'3/4':4000},RT=['Zona Leste','Zona Sul','ABC','Alto Tietê','Vale'],TC=['Supermercado','Conveniência','Padaria','Atacado'],V=[];
