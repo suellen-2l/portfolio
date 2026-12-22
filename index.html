@@ -191,6 +191,12 @@ nav b{margin-right:auto;font-size:18px}nav a{padding:10px 0;text-decoration:none
 </div></section>
 </main>
 
+<style>
+#lb{border:0;padding:0;background:#fff;border-radius:8px;width:min(1100px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:hidden;color:var(--ink)}#lb[open]{display:flex;flex-direction:column}
+#lb::backdrop{background:rgba(17,17,15,.82)}#lb header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+#lb div{overflow:auto;min-height:0}#lb img{display:block;max-width:100%;max-height:calc(100dvh - 110px);width:auto;height:auto;margin:auto}#lb button{background:var(--ink);color:#fff;flex:none}body:has(#lb[open]){overflow:hidden}
+</style>
+<dialog id="lb" aria-labelledby="lbt"><header><h3 id="lbt"></h3><button id="lbx">Fechar</button></header><div><img id="lbi" alt=""></div></dialog>
 <footer class="band" id="contato" style="background:var(--lime)"><div class="in" style="display:grid;gap:18px;justify-items:start">
 <h2>Vamos conversar sobre a sua vaga em dados ou BI</h2>
 <a href="mailto:suellen.datagrowth@gmail.com" style="font-size:clamp(18px,2.6vw,26px);font-weight:500;overflow-wrap:anywhere">suellen.datagrowth@gmail.com</a>
@@ -332,6 +338,10 @@ $('cert').innerHTML='<li><span class="cert"><span>2027</span><span><strong>Tecn�
 ['2023','Data Analytics','Tera','Formação','data-analytics-tera.jpg'],
 ['2021','Excel Básico, Intermediário e Avançado','Treinatown','45 h','excel-treinatown.png']]
 .map(([a,n,e,h,f])=>`<li><a class="cert" href="${U+f}"><span>${a}</span><span><strong>${n}</strong><small>${e}, ver certificado</small></span><span>${h}</span></a></li>`).join('');
+
+$('cert').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!$('lb').showModal)return;e.preventDefault();
+ const n=a.querySelector('strong').textContent;$('lbt').textContent=n;$('lbi').src=a.href;$('lbi').alt='Certificado '+n+' de Suellen Oliveira';$('lb').showModal()};
+$('lbx').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};$('lb').onclose=()=>$('lbi').removeAttribute('src');
 
 const start=d=>{Object.assign(S,d);if(S.c.z!==2){S.c=novo();S.sent=[];S.role='g';S.c.a={0:'x',1:'ok'}}
  for(const i of['mes','un','fro','reg','dias'])$(i).value=S[i];portal();pedido();people();check()};
